@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazen - My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ABOUT ME | MADE BY : MEZAWYXO1</h1>
+        <div class="controls">
+            <a href="about-ar.html" class="btn">العربية</a>
+            <button class="btn" onclick="toggleTheme()">Appearance</button>
+        </div>
+    </header>
+
+    <div class="bento-grid">
+        
+        <div class="card span-2">
+            <div class="profile-header">
+                <div class="profile-avatar">👨‍💻</div>
+                <div>
+                    <h2 style="margin:0;">Hey, I'm Mazen</h2>
+                    <div class="status"><span class="dot"></span> Online & creating</div>
+                </div>
+            </div>
+            <p>I'm a designer, creator, and web front-end builder. I craft immersive user interfaces and love playing around with sleek, modern software design layouts.</p>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Core Stack</h2>
+            <p>Languages and technologies I operate with:</p>
+            <div class="tags">
+                <span class="tag">HTML5 / CSS</span>
+                <span class="tag">GitHub</span>
+            </div>
+        </div>
+
+        <div class="card span-3">
+            <h2>📬 Drop Me a Message</h2>
+            <p>Have an interesting idea or want to build a project together? Leave your details below!</p>
+            
+            <form action="https://formspree.io/f/mdavkzzj" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email Address" required>
+                <textarea name="message" placeholder="Your Message..." rows="4" required></textarea>
+                <button type="submit" class="form-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        function toggleTheme() {
+            let currentTheme = document.documentElement.getAttribute('data-theme');
+            let targetTheme = (currentTheme === "light") ? "dark" : "light";
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+    </script>
+</body>
+</html>
